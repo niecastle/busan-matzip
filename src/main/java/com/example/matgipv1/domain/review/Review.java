@@ -14,7 +14,6 @@ import lombok.*;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder
-
 public class Review extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,4 +45,29 @@ public class Review extends BaseEntity {
 
     @Column(name = "thumbnail_name")
     private String thumbnailName;
+
+    // 리뷰 내용 수정
+    public void change(Integer rating, SoloLevel soloLevel, String content) {
+        if (rating != null) this.rating = rating;
+        if (soloLevel != null) this.soloLevel = soloLevel;
+        if (content != null) this.content = content;
+    }
+
+    // 사진 정보 수정
+    public void updateImage(String originalImageName, String storeImageName, String thumbnailName) {
+        this.originalImageName = originalImageName;
+        this.storeImageName = storeImageName;
+        this.thumbnailName = thumbnailName;
+    }
+
+    // 사진 삭제
+    public void clearImage() {
+        this.originalImageName = null;
+        this.storeImageName = null;
+        this.thumbnailName = null;
+    }
+
+    public void changeHidden(Boolean hidden) {
+        this.hidden = hidden;
+    }
 }
